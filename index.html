@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Марии</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Падающие сердечки */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        /* Звезды на фоне */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Контейнер контента */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Заголовок */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Секции */
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.3s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.9s; }
+        .section:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Цитата */
+        .quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .quote::before,
+        .quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: #ffd700;
+            position: absolute;
+        }
+
+        .quote::before {
+            top: -10px;
+            left: 10px;
+        }
+
+        .quote::after {
+            bottom: -40px;
+            right: 10px;
+        }
+
+        /* Интерактивное сердце */
+        .interactive-heart {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .big-heart {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .big-heart:hover {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 20px #ff69b4);
+        }
+
+        .big-heart:active {
+            animation: explode 0.5s ease-out;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Волны */
+        .waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"/></svg>') repeat-x;
+            animation: wave 10s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 10px;
+            opacity: 0.5;
+            animation: wave 15s linear infinite reverse;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Кнопка */
+        .button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Частицы */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.5rem; }
+            p { font-size: 1rem; }
+            .section { padding: 25px; }
+            .big-heart { font-size: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Звезды -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Падающие сердечки -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Волны -->
+    <div class="waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Контент -->
+    <div class="container">
+        <header>
+            <h1>Для Марии 💫</h1>
+        </header>
+
+        <div class="section">
+            <h2>✨ Чудесный сон</h2>
+            <p>
+                Всё началось с одного сна. Того самого сна, который перевернул всё с ног на голову. 
+                В нём было столько света, столько тепла, столько... тебя. Я проснулся с чувством, 
+                которое невозможно описать словами — будто моё сердце внезапно ожило и начало биться 
+                в совершенно новом ритме.
+            </p>
+            <p>
+                Этот сон был настолько реальным, что граница между мечтой и явью стёрлась. 
+                И вот я здесь, с этими чувствами, которые кажутся резкими, внезапными, 
+                но при этом такими глубокими и настоящими.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>💝 Сильные чувства</h2>
+            <p>
+                Да, это случилось быстро. Слишком быстро, скажут многие. Но разве можно контролировать 
+                то, что чувствует сердце? Эти эмоции нахлынули как волна — мощная, неудержимая, 
+                захватывающая дух. Я не искал этого, не планировал, но это произошло.
+            </p>
+            <p>
+                Каждая мысль о тебе окрашивает мой день в яркие цвета. Твоя улыбка, твой голос, 
+                даже просто твоё имя — всё это вызывает во мне бурю эмоций, которую я не могу 
+                и не хочу сдерживать.
+            </p>
+        </div>
+
+        <div class="interactive-heart">
+            <div class="big-heart" id="bigHeart">❤️</div>
+            <p style="margin-top: 20px; font-style: italic;">Нажми на сердце</p>
+        </div>
+
+        <div class="section">
+            <div class="quote">
+                Иногда самые сильные чувства приходят из самых неожиданных мест — 
+                даже из мира снов
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🌙 Осознание реальности</h2>
+            <p>
+                Но вместе с этими чувствами пришло и понимание. Горькое, но честное понимание того, 
+                что это может остаться лишь в моём сердце. Что реальность не всегда совпадает с нашими 
+                желаниями, как бы сильны они ни были.
+            </p>
+            <p>
+                Я знаю, что этого, скорее всего, не произойдёт. Что эти чувства могут так и остаться 
+                невысказанными, нереализованными. И это больно. Но даже осознавая это, я не могу 
+                перестать чувствовать. Не могу просто выключить то, что зажглось внутри.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>💫 Послесловие</h2>
+            <p>
+                Мария, этот сайт — моя попытка выразить то, что бурлит внутри. Возможно, это всё, 
+                что останется от этих чувств — цифровое признание в бескрайнем интернете. 
+                Но я хотел, чтобы ты знала.
+            </p>
+            <p>
+                Знала, что ты вдохновила что-то прекрасное, даже если это останется лишь мечтой. 
+                Что твоё существование сделало чей-то мир ярче, даже если ты об этом не подозревала. 
+                И что где-то есть человек, для которого ты стала светом в темноте, 
+                пусть даже на мгновение.
+            </p>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.4rem; color: #ffd700;">
+                Спасибо за то, что ты есть ✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Создание звёзд
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Создание падающих сердечек
+        const heartsContainer = document.getElementById('hearts');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Интерактивное сердце
+        const bigHeart = document.getElementById('bigHeart');
+        bigHeart.addEventListener('click', function() {
+            // Создание взрыва маленьких сердечек
+            for (let i = 0; i < 20; i++) {
+                const miniHeart = document.createElement('div');
+                miniHeart.textContent = '💕';
+                miniHeart.style.position = 'fixed';
+                miniHeart.style.left = bigHeart.getBoundingClientRect().left + 'px';
+                miniHeart.style.top = bigHeart.getBoundingClientRect().top + 'px';
+                miniHeart.style.fontSize = '30px';
+                miniHeart.style.pointerEvents = 'none';
+                miniHeart.style.zIndex = '1000';
+                document.body.appendChild(miniHeart);
+
+                const angle = (Math.PI * 2 * i) / 20;
+                const velocity = 200;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                let posX = bigHeart.getBoundingClientRect().left;
+                let posY = bigHeart.getBoundingClientRect().top;
+                let opacity = 1;
+
+                const animate = () => {
+                    posX += vx * 0.016;
+                    posY += vy * 0.016;
+                    opacity -= 0.02;
+
+                    miniHeart.style.left = posX + 'px';
+                    miniHeart.style.top = posY + 'px';
+                    miniHeart.style.opacity = opacity;
+
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        miniHeart.remove();
+                    }
+                };
+
+                animate();
+            }
+        });
+
+        // Частицы следуют за курсором
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.9) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 3000);
+            }
+        });
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
